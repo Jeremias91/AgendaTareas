@@ -1,20 +1,50 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import HomeScreen from './screens/HomeScreen';
+import AddTaskScreen from './screens/AddTaskScreen';
+import EditTaskScreen from './screens/EditTaskScreen';
+import CategoriesScreen from './screens/CategoriesScreen';
+import StatsScreen from './screens/StatsScreen';
+
+const Stack = createNativeStackNavigator();
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <NavigationContainer>
+      <Stack.Navigator
+        initialRouteName="Inicio"
+        screenOptions={{
+          headerStyle: { backgroundColor: '#6200EE' },
+          headerTintColor: '#fff',
+          headerTitleStyle: { fontWeight: 'bold' },
+        }}
+      >
+        <Stack.Screen 
+          name="Inicio" 
+          component={HomeScreen}
+          options={{
+            title: 'Mis Tareas'
+          }}
+        />
+        <Stack.Screen 
+          name="Nueva Tarea" 
+          component={AddTaskScreen}
+        />
+        <Stack.Screen 
+          name="Editar Tarea" 
+          component={EditTaskScreen}
+        />
+        <Stack.Screen 
+          name="Categorías" 
+          component={CategoriesScreen}
+        />
+        <Stack.Screen 
+          name="Estadísticas" 
+          component={StatsScreen} 
+          options={{ title: '📊 Estadísticas' }} 
+        />
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
